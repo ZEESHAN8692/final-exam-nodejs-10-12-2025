@@ -1,6 +1,6 @@
 import express from "express";
 import userController from "../controller/userController.js";
-import AuthCheck from "../middleware/authCheck.js";
+import AuthCheck, { AuthCheckBlockUser } from "../middleware/authCheck.js";
 import CategoryController from "../controller/CategoryController.js";
 import postController from "../controller/postController.js";
 import commentController from "../controller/commentController.js";
@@ -19,16 +19,16 @@ router.get("/profile",AuthCheck, userController.getProfile)
 // Category
 router.get("/categories", AuthCheck, CategoryController.getAllCategories)
 router.get("/category/:id", AuthCheck, CategoryController.getCategoryById)
-router.post("/create-category", AuthCheck, CategoryController.createCategory)
-router.put("/update-category/:id", AuthCheck, CategoryController.updateCategory)
-router.delete("/category/:id", AuthCheck, CategoryController.deleteCategory)
+router.post("/create-category", AuthCheck,AuthCheckBlockUser, CategoryController.createCategory)
+router.put("/update-category/:id", AuthCheck,AuthCheckBlockUser,  CategoryController.updateCategory)
+router.delete("/category/:id", AuthCheck,AuthCheckBlockUser,  CategoryController.deleteCategory)
 
 // Post 
 router.post("/create-post", AuthCheck,upload.single("image"), postController.createPost)
-router.get("/posts", AuthCheck, postController.getAllPosts)
+router.get("/posts", AuthCheck, AuthCheckBlockUser,   postController.getAllPosts)
 router.get("/post/:id", AuthCheck, postController.getPostById)
-router.put("/update-post/:id", AuthCheck,upload.single("image"), postController.updatePost)
-router.delete("/delete-post/:id", AuthCheck, postController.deletePost)
+router.put("/update-post/:id", AuthCheck, AuthCheckBlockUser, upload.single("image"), postController.updatePost)
+router.delete("/delete-post/:id", AuthCheck, AuthCheckBlockUser,  postController.deletePost)
 
 // Comment
 
